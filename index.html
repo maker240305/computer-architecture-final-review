@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>컴퓨터구조론 기말고사 실전연습</title>
+<style>
+:root { color-scheme:light; --ink:#142642; --muted:#465a71; --navy:#102847; --accent:#174d8b; --paper:#edf2f8; --card:#fff; --line:#c9d6e3; --soft:#e9f1fb; font:16px/1.6 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif; }
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink)} main,.shell{width:min(70rem,calc(100% - 2rem));margin-inline:auto} h1,h2,h3,h4,p{margin:0} h1,h2,h3,h4{line-height:1.3;overflow-wrap:anywhere} p{overflow-wrap:anywhere} button,input,textarea{font:inherit} button{cursor:pointer;color:var(--accent);background:var(--card);border:1px solid #a8bbd0;border-radius:.43rem;padding:.42rem .65rem} button:disabled{opacity:.5;cursor:default} :is(button,a,input,textarea,summary):focus-visible{outline:2px solid #2668b0;outline-offset:3px} [hidden]{display:none!important}
+.hero{background:var(--navy);color:white;padding:2.65rem 0 2.4rem;border-bottom:4px solid #80a8d9}.hero h1{font-size:clamp(1.95rem,5vw,3.15rem);letter-spacing:-.06em;margin:.35rem 0}.hero p{color:#d9e8fa}.hero p:first-child{font-size:.88rem;font-weight:700}
+.tabbar{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line)} .tabbar .shell{display:flex} .tabbar a{color:var(--muted);text-decoration:none;padding:.65rem .95rem .55rem;border-bottom:3px solid transparent;font-weight:700} .tabbar a[aria-current]{color:var(--accent);border-color:var(--accent)}
+main{padding:1.45rem 0 3rem}.page-head{margin-bottom:1rem}.page-head p,.meta{color:var(--muted);font-size:.9rem}.page-head p{margin-top:.37rem}.controls,.row,.result-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.controls{margin-bottom:.65rem}.primary,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+.layout{display:grid;grid-template-columns:minmax(16.5rem,20rem) minmax(0,1fr);gap:1rem;align-items:start;margin-top:.85rem}.sidebar,.card,.bank-question{background:var(--card);border:1px solid var(--line);border-radius:.6rem}.sidebar summary{cursor:pointer;font-weight:800;padding:.64rem .8rem}.filters{display:flex;gap:.3rem;flex-wrap:wrap;padding:0 .8rem .55rem;font-size:.83rem}.legend{font-size:.75rem;color:var(--muted);padding:0 .8rem .57rem}.week-nav{border-top:1px solid var(--line);padding:.7rem .8rem;overflow:auto;max-height:32rem}.week-nav section+section{margin-top:.72rem}.week-nav h3{font-size:.87rem;margin-bottom:.35rem}.numbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem}.numbers button{width:100%;min-height:2.25rem;padding:.18rem;border-color:#b9cadb;background:#f6f8fb;color:var(--ink);font-size:.88rem;font-variant-numeric:tabular-nums}.numbers button[data-state=correct]{background:#e3f4eb;border-color:#66a686;color:#145032}.numbers button[data-state=review]{background:#fff0ee;border-color:#ca8176;color:#81291d}.numbers button[data-state=pending]{background:#fff4d9;border-color:#b4974e;color:#634a0f}.numbers button[aria-current]{box-shadow:inset 0 0 0 2px var(--accent);border-color:var(--accent);font-weight:800}
+.quiz-top,.quiz-bottom{justify-content:space-between;gap:.35rem;margin-bottom:.5rem}.quiz-bottom{margin:.65rem 0 0}.quiz-top p{font-size:.86rem}.card{overflow:hidden}.question,.form,.answer{padding:.85rem 1rem}.question .meta{margin-bottom:.36rem}.question h3{font-size:clamp(1.1rem,2.5vw,1.42rem)}.prompt,.sample,.explanation{white-space:pre-line}.question h3:focus{outline:none}.form{padding-top:0}.form label{display:block}.form fieldset{border:0;padding:0;margin:0}.form fieldset label{display:flex;align-items:baseline;gap:.48rem;padding:.43rem .58rem;border:1px solid var(--line);border-radius:.35rem;margin-bottom:.4rem;cursor:pointer}.form fieldset label:has(input:checked){background:var(--soft);border-color:#7ea5cd}.form input[type=radio]{accent-color:var(--accent)} .form :is(input[type=text],textarea){width:100%;margin:.3rem 0 .6rem;padding:.5rem;border:1px solid #a8bbd0;border-radius:.35rem;background:white;color:var(--ink)} .form textarea{min-height:6rem;resize:vertical}.answer{background:var(--soft);border-top:1px solid var(--line)} .answer p+p{margin-top:.36rem}.result-actions{margin-top:.58rem}
+.bank-links{display:flex;gap:.38rem;flex-wrap:wrap;margin-bottom:1.3rem}.bank-links a{padding:.25rem .65rem;background:var(--card);color:var(--accent);border:1px solid var(--line);border-radius:.35rem;text-decoration:none;font-weight:700}.bank-week{scroll-margin-top:3.5rem;margin:1.45rem 0}.bank-week h3{font-size:1.2rem;margin-bottom:.55rem}.bank-question{margin:.45rem 0;padding:.58rem .76rem}.bank-question summary{cursor:pointer}.bank-question .meta{margin-top:.38rem}.bank-question ol{margin:.4rem 0;padding-left:1.6rem}.bank-question .sample{margin:.48rem 0 .2rem}.bank-question p{font-size:.92rem}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);gap:.65rem}.week-nav{max-height:12.5rem}.hero{padding:1.7rem 0}.question,.form,.answer{padding-inline:.72rem}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="shell"><p>컴퓨터구조론</p><h1>기말고사 실전연습</h1><p>9~14주차 · <span id="total"></span>문항</p></div></header>
+<nav class="tabbar" aria-label="학습 페이지"><div class="shell"><a href="#practice" id="tab-practice">실전연습</a><a href="#answers" id="tab-answers">문제·해설</a></div></nav>
+<main>
+<section id="practice" aria-labelledby="practice-title">
+  <header class="page-head"><h2 id="practice-title">실전연습</h2><p>주차별로 풀거나 전 범위에서 무작위로 뽑아 풀 수 있습니다.</p></header>
+  <div class="controls" aria-label="출제 방식"><button type="button" id="all-mode" aria-pressed="true">전체 문제</button><button type="button" id="random-mode" aria-pressed="false">랜덤연습 · 40문항</button></div>
+  <p class="meta" id="mode-info" aria-live="polite"></p>
+  <div class="layout">
+    <details class="sidebar" open><summary>주차별 문항 목차 <span id="nav-count" class="meta"></span></summary>
+      <div class="filters" id="filters" role="group" aria-label="풀이 상태"><button data-filter="all" type="button" aria-pressed="true">전체</button><button data-filter="review" type="button" aria-pressed="false">복습 필요</button><button data-filter="unanswered" type="button" aria-pressed="false">안 푼 문제</button></div>
+      <p class="legend">파란 테두리 현재 · 초록 맞음 · 빨강 복습 · 노랑 채점 대기</p>
+      <nav id="numbers" class="week-nav" aria-label="문항 번호"></nav>
+    </details>
+    <div><div class="row quiz-top"><p id="progress" aria-live="polite"></p><button id="mark" type="button" aria-pressed="false">복습 필요 표시</button></div>
+      <article class="card"><div class="question" id="question"></div><form class="form" id="quiz-form"></form><div id="feedback" aria-live="polite"></div></article>
+      <div class="row quiz-bottom"><button id="prev" type="button">← 이전 문제</button><button id="next" type="button">다음 문제 →</button></div>
+    </div>
+  </div>
+</section>
+<section id="answers" aria-labelledby="answers-title" hidden>
+  <header class="page-head"><h2 id="answers-title">문제·해설</h2><p>주차를 선택하고 문항을 펼치면 정답과 해설이 나옵니다.</p></header>
+  <nav class="bank-links" id="week-links" aria-label="해설 주차 이동"></nav><div id="bank"></div>
+</section>
+</main>
+<noscript><p class="shell">문제를 풀려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+<script type="application/json" id="study-data">{"weeks":[{"id":"9","title":"조합 논리 회로와 CPU"},{"id":"10","title":"명령어 연산과 기억장치"},{"id":"11","title":"캐시·지역성·쓰기 정책"},{"id":"12","title":"명령어 사이클·파이프라인·해저드"},{"id":"13","title":"병렬 처리·플린 분류·UMA"},{"id":"14","title":"다중 컴퓨터와 인터럽트"}],"questions":[{"id":1,"week":"9","type":"C","topic":"MUX","prompt":"ALU 입력 하나를 레지스터 A, 레지스터 B, 캐시 데이터 중에서 고르는 회로는?","answer":"멀티플렉서(MUX)","options":["디멀티플렉서(DEMUX)","멀티플렉서(MUX)","스택 포인터","명령 레지스터"],"correct":1,"explanation":"MUX는 여러 입력 가운데 선택선이 지정한 한 입력의 값을 출력한다. 데이터 선택기라고도 한다."},{"id":2,"week":"9","type":"S","topic":"MUX 계산","prompt":"4:1 MUX의 I₀~I₃가 차례로 1, 0, 1, 0이다. 선택선이 10₂일 때 출력은? (0부터 번호를 매긴다.)","answer":"1","aliases":["1"],"explanation":"10₂는 2이므로 I₂의 값 1이 출력된다."},{"id":3,"week":"9","type":"C","topic":"DEMUX","prompt":"한 가닥으로 들어온 오디오 신호를 이어폰·내장 스피커·블루투스 중 한 곳으로 보내거나, 직렬 데이터를 시간에 따라 여러 버스 선으로 분배하는 방식에 해당하는 회로는?","answer":"DEMUX","options":["MUX","ALU","PC","DEMUX"],"correct":3,"explanation":"DEMUX는 데이터 분배기다. 선택선에 따라 하나의 입력을 여러 출력 가운데 지정된 한 곳으로 보낸다."},{"id":4,"week":"9","type":"S","topic":"DEMUX 계산","prompt":"선택선이 3개인 일반적인 1:2ⁿ DEMUX에는 출력이 몇 개 있는가?","answer":"8","aliases":["8","8개"],"explanation":"선택선 조합이 2³개이므로 출력은 8개다."},{"id":5,"week":"9","type":"W","topic":"디코더와 DEMUX","prompt":"인에이블 E와 주소 입력 A, B가 있는 활성-High 2:4 디코더를 1:4 DEMUX로 사용하려 한다. 입력과 선택선을 지정하고, E=1 및 AB=10₂일 때 선택되는 출력을 써라.","answer":"데이터 입력은 E, 선택선은 A·B. Y₂만 1이고 나머지는 0.","explanation":"E=0이라면 모든 출력이 비활성이다. E=1이면 주소 입력이 지정하는 출력 하나가 활성화된다."},{"id":6,"week":"9","type":"C","topic":"폰 노이만 구조와 버스","prompt":"CPU와 주기억장치 사이에서 주소를 보내고 데이터를 주고받으며 읽기·쓰기 신호를 전달하는 연결 통로는?","answer":"시스템 버스","options":["시스템 버스","CPU 내부 버스","프로그램 카운터","누산기"],"correct":0,"explanation":"CPU·메모리·입출력장치는 기본 구성 요소다. 시스템 버스는 이들을, 내부 버스는 CPU 안의 레지스터·ALU 등을 연결한다."},{"id":7,"week":"9","type":"W","topic":"프로세서 구성","prompt":"명령을 해독한 뒤 두 값을 더하고 결과를 잠시 보관한다. CU·ALU·레지스터 세트가 맡는 역할을 각각 써라.","answer":"CU가 명령을 해독하고 제어 신호를 발생시킨다. ALU가 산술·논리 연산을 수행한다. 레지스터 세트가 주소·명령·데이터·상태 등을 보관한다.","explanation":"레지스터 세트에는 PC, IR, SP, 상태 레지스터, 데이터 레지스터 등이 있다."},{"id":8,"week":"9","type":"W","topic":"MAR·MBR·I/O 레지스터","prompt":"CPU가 메모리 주소 500의 값 37을 읽고, I/O 장치 주소 7로 값 37을 출력한다. 각 주소와 데이터가 거치는 레지스터를 구별하라.","answer":"메모리 주소 500 → MAR, 읽은 값 37 → MBR(MDR). I/O 주소 7 → I/O AR, 출력 데이터 37 → I/O BR.","explanation":"주소 레지스터는 접근 대상을, 버퍼 레지스터는 그 대상과 주고받을 데이터를 담는다. MBR에 들어온 명령은 IR로 보낼 수 있다."},{"id":9,"week":"9","type":"W","topic":"PC와 IR","prompt":"분기 없이 주소 320의 4바이트 명령어를 인출했다. 바이트 주소 방식에서 다음 PC 값과 IR에 들어가는 내용을 각각 써라.","answer":"PC는 324. IR에는 주소 320에서 인출한 명령어 자체가 들어간다.","explanation":"PC에는 다음에 인출할 명령의 주소가 남고 CU는 IR의 명령을 해독한다."},{"id":10,"week":"9","type":"C","topic":"AC와 FR","prompt":"연산 결과가 0일 때, 0이라는 결과를 담는 레지스터와 제로 조건을 표시하는 레지스터의 조합은?","answer":"AC에 결과, FR에 제로 플래그","options":["FR에 결과, AC에 제로 플래그","PC에 결과, IR에 제로 플래그","AC에 결과, FR에 제로 플래그","MAR에 결과, SP에 제로 플래그"],"correct":2,"explanation":"AC는 연산 전 데이터와 중간·최종 결과를 담으며 결과를 목적지 레지스터나 MBR로 보낼 수 있다. FR(SR·PSW)은 제로 등 상태를 비트로 표시한다."},{"id":11,"week":"9","type":"W","topic":"SP와 범용 레지스터","prompt":"A를 먼저, B를 나중에 스택에 넣은 뒤 한 번 꺼낸다. 꺼내는 데이터와 SP가 가리키는 대상을 설명하고, 범용 데이터 레지스터의 용도와 구별하라.","answer":"B를 꺼낸다. SP는 스택의 맨 위 위치를 추적하며, 범용 데이터 레지스터는 CPU의 연산 데이터 등을 일시 보관한다.","explanation":"스택은 LIFO다. SP나 FR 크기는 구조에 따라 다르다. 강의 예에서 SP는 2 또는 4바이트, FR은 1 또는 2바이트이며, 프로세서에 따라 정수·실수 레지스터를 분리하거나 상수 레지스터를 둔다."},{"id":12,"week":"10","type":"C","topic":"ISA 명령어","prompt":"데이터 이동, 2항 연산, 단항 연산, 비교와 조건 분기, 프로시저 호출에 이어 교안의 여섯 번째 분류는?","answer":"루프 제어 명령","options":["캐시 사상 명령","루프 제어 명령","인터럽트 요청선","버스 중재 신호"],"correct":1,"explanation":"교안은 명령을 데이터 이동, 2항·단항 연산, 비교와 조건 분기, 프로시저 호출, 루프 제어로 분류한다."},{"id":13,"week":"10","type":"C","topic":"피연산자와 데이터 이동","prompt":"일반적인 복사 명령, 두 값의 XOR, 한 값의 시프트를 순서대로 분류한 것은?","answer":"데이터 이동 → 2항 연산 → 단항 연산","options":["단항 연산 → 데이터 이동 → 2항 연산","2항 연산 → 단항 연산 → 데이터 이동","데이터 이동 → 단항 연산 → 2항 연산","데이터 이동 → 2항 연산 → 단항 연산"],"correct":3,"explanation":"데이터 이동은 값을 목적지에 복사한다. XOR는 두 값을 결합하고, 여기서 시프트의 대상 피연산자는 하나다."},{"id":14,"week":"10","type":"S","topic":"AND 마스킹","prompt":"10110110₂를 11110000₂와 AND하면? 8비트 결과를 입력하라.","answer":"10110000","aliases":["10110000","0b10110000"],"explanation":"마스크가 0인 하위 4비트를 지우고, 1인 상위 4비트는 유지한다."},{"id":15,"week":"10","type":"S","topic":"OR 마스킹","prompt":"10010001₂를 00001100₂와 OR하면? 8비트 결과를 입력하라.","answer":"10011101","aliases":["10011101","0b10011101"],"explanation":"OR 마스크의 1 위치가 결과에서 1이 된다. 0 위치는 원래 값을 유지한다."},{"id":16,"week":"10","type":"S","topic":"XOR 마스킹","prompt":"11001010₂를 00001111₂와 XOR하면? 8비트 결과를 입력하라.","answer":"11000101","aliases":["11000101","0b11000101"],"explanation":"하위 4비트 1010이 0101로 반전된다. 상위 4비트는 그대로다."},{"id":17,"week":"10","type":"W","topic":"마스크와 하위 바이트 교체","prompt":"32비트 값 0x123456D2의 상위 24비트를 보존하며 하위 바이트를 0xA5로 교체하라. AND 마스크, 두 번째 연산, 결과를 써라.","answer":"0xFFFFFF00으로 AND한 0x12345600에 0x000000A5를 OR해 0x123456A5를 얻는다.","explanation":"원래 하위 바이트를 먼저 0으로 지워야 기존의 1 비트가 결과에 남지 않는다."},{"id":18,"week":"10","type":"W","topic":"논리·산술 시프트","prompt":"8비트 2의 보수 값 10010100₂를 오른쪽으로 2비트 이동한다. 논리 시프트와 산술 시프트 결과를 각각 구하라.","answer":"논리적 오른쪽 시프트 00100101₂. 산술적 오른쪽 시프트 11100101₂.","explanation":"논리는 새 빈칸을 0으로, 산술 오른쪽 시프트는 원래 부호 비트 1로 채운다."},{"id":19,"week":"10","type":"W","topic":"시프트와 2의 거듭제곱","prompt":"양의 정수 13을 4비트가 아닌 충분히 넓은 워드에서 왼쪽으로 3비트, 별도로 오른쪽으로 2비트 이동한다. 각각의 10진수 결과와 이유를 써라.","answer":"왼쪽 104, 오른쪽 3.","explanation":"오버플로가 없으므로 왼쪽은 13 × 2³, 오른쪽은 13 ÷ 2²의 정수 몫이다."},{"id":20,"week":"10","type":"C","topic":"기억장치 계층","prompt":"레지스터·캐시·주기억장치·보조기억장치 순으로 내려갈 때의 일반적인 변화는?","answer":"용량 증가, 평균 접근 속도 감소, 비트당 가격 감소","options":["용량 증가, 평균 접근 속도 감소, 비트당 가격 감소","용량 감소, 접근 속도 증가, 비트당 가격 감소","용량 증가, 접근 속도 증가, 비트당 가격 증가","용량·속도·가격 모두 동일"],"correct":0,"explanation":"빠르고 비싼 상위 계층에 자주 필요한 정보를 두고, 크고 저렴한 하위 계층을 결합해 평균 성능과 비용을 조절한다."},{"id":21,"week":"10","type":"W","topic":"주소 공간과 워드","prompt":"주소 버스 12비트, 워드당 16비트인 워드 주소 방식의 메모리가 있다. MAR·MBR 폭, 워드 수, 총 용량을 구하라.","answer":"MAR 12비트, MBR 16비트, 4,096워드, 총 65,536비트(8 KiB).","explanation":"주소 2¹²개가 각각 16비트 워드를 지정한다. 교안 모델에서 MAR 폭은 주소 버스, MBR 폭은 데이터 버스 및 워드 폭과 같다."},{"id":22,"week":"10","type":"W","topic":"기억장치 역산","prompt":"1024×8비트 기억장치의 MAR과 MBR은 각각 몇 비트인가? 각 숫자가 뜻하는 것도 쓰라.","answer":"MAR 10비트, MBR 8비트.","explanation":"1024=2¹⁰이므로 주소에 10비트가 필요하다. 8은 주소 하나에 들어 있는 워드의 폭이다."},{"id":23,"week":"10","type":"W","topic":"용량 단위 환산","prompt":"2¹⁶×32비트로 표기된 기억장치의 MAR 폭과 MBR 폭을 구하고 총 용량을 KiB로 써라.","answer":"MAR 16비트, MBR 32비트, 256 KiB.","explanation":"2¹⁶개 워드 × 워드당 4바이트 = 262,144바이트, 즉 256 KiB다."},{"id":24,"week":"11","type":"C","topic":"캐시 계층","prompt":"CPU가 주기억장치를 기다리는 시간을 줄이기 위한 고속 반도체 메모리의 배치로 알맞은 것은?","answer":"CPU와 주기억장치 사이의 작은 캐시","options":["보조기억장치 뒤에 주기억장치보다 느린 캐시","CPU와 ALU 사이에서 주소만 보관하는 디스크","CPU와 주기억장치 사이의 작은 캐시","가장 싼 대용량 칩만 CPU 내부에 배치"],"correct":2,"explanation":"캐시는 주기억장치보다 빠르다. 가격과 칩 공간의 제약 때문에 보통 용량은 더 작다."},{"id":25,"week":"11","type":"W","topic":"캐시 읽기 흐름","prompt":"CPU가 처음 주소 X를 읽을 때 캐시에 없고, 직후 다시 읽을 때는 해당 블록이 남아 있다. 두 번의 읽기 절차를 설명하라.","answer":"첫 번째는 미스다. 주기억장치에서 X가 속한 블록을 캐시에 적재해 읽는다. 두 번째는 히트이므로 캐시에서 바로 읽는다.","explanation":"캐시는 요청한 명령어 또는 데이터가 있는지 먼저 검사한다."},{"id":26,"week":"11","type":"W","topic":"히트율·미스율","prompt":"메모리 참조가 모두 250회이고, 캐시에서 바로 읽은 것이 225회다. 히트율과 미스율을 각각 구하라.","answer":"히트율 0.9(90%), 미스율 0.1(10%).","explanation":"H=225/250, 미스율은 1−H다. 이 사례에서 미스 횟수는 25회다."},{"id":27,"week":"11","type":"S","topic":"평균 액세스 시간","prompt":"히트율 95%, 캐시 조회 2ns, 미스 후 추가 주기억장치 접근 80ns다. 미스 때도 캐시 조회 시간을 포함하여 평균을 ns로 구하라.","answer":"6","aliases":["6","6ns"],"explanation":"히트 시간은 2ns, 미스 시간은 82ns. 평균은 0.95×2 + 0.05×82 = 6ns다. 미스의 조회 시간을 생략하는 근삿값은 5.9ns다."},{"id":28,"week":"11","type":"C","topic":"공간적 지역성","prompt":"CPU가 연속 배열이나 명령어를 순서대로 처리할 때 유리한 캐시 설계는?","answer":"인접 데이터가 포함된 블록을 함께 적재한다.","options":["정확히 요청한 1비트만 항상 따로 가져온다.","인접 데이터가 포함된 블록을 함께 적재한다.","호출했던 함수의 데이터를 바로 버린다.","가장 최근에 사용한 라인만 계속 비운다."],"correct":1,"explanation":"가까운 주소를 이어 읽는 공간적 지역성을 이용해 캐시는 주변 데이터를 캐시 라인 단위로 가져온다. 64바이트는 흔한 예이며 모든 시스템에 고정된 값은 아니다."},{"id":29,"week":"11","type":"C","topic":"시간적 지역성과 LRU","prompt":"반복문의 누적합 변수와 자주 호출되는 함수의 코드를 캐시에 남겨 두려 할 때, 최근 가장 오랫동안 사용하지 않은 블록을 교체하는 정책은?","answer":"LRU","options":["FIFO의 삽입 순서만 사용","Write-through","DEMUX","LRU"],"correct":3,"explanation":"시간적 지역성은 같은 주소를 가까운 시간 안에 재참조하는 경향이다. LRU는 최근에 가장 오랫동안 쓰지 않은 블록을 교체한다."},{"id":30,"week":"11","type":"W","topic":"캐시 설계의 목표","prompt":"캐시의 읽기·쓰기 성능을 개선할 때 히트율, 히트 시간, 미스 처리 시간, 메모리 쓰기 시간의 목표를 각각 써라.","answer":"히트율은 높이고, 히트 시 읽기 시간·미스 시 블록 적재 시간·변경 블록의 주기억장치 갱신 시간은 줄인다.","explanation":"히트율뿐 아니라 성공·실패 각각에 걸리는 시간 및 쓰기 비용도 전체 성능을 좌우한다."},{"id":31,"week":"11","type":"C","topic":"Write-through","prompt":"캐시의 블록 값이 바뀔 때 주기억장치도 매번 갱신하므로 메모리 최신성을 유지하기 쉽지만 쓰기 비용이 커지는 정책은?","answer":"Write-through","options":["Write-through","Write-back","LRU","공간적 지역성"],"correct":0,"explanation":"Write-through는 쓰기 요청을 캐시와 주기억장치에 반영한다."},{"id":32,"week":"11","type":"W","topic":"Write-back·변경 비트","prompt":"Write-back 캐시에서 한 블록의 같은 위치를 3회 수정한 뒤 그 블록을 교체한다. 주기억장치에 쓰는 시점과 상태 비트가 필요한 이유를 설명하라.","answer":"수정은 캐시에 반영하고 블록이 교체되기 전에 변경된 블록을 주기억장치로 기록한다. Dirty 비트는 블록이 수정되어 기록이 필요한지 알려 준다.","explanation":"Write-through라면 각 쓰기마다 메모리 갱신이 일어난다. Write-back은 이 예에서 갱신을 합칠 수 있지만 교체 전까지 메모리 내용과 캐시가 다를 수 있다."},{"id":33,"week":"12","type":"C","topic":"명령어와 인터럽트 사이클","prompt":"기본 명령어 사이클과 인터럽트 점검의 관계는?","answer":"인출 → 해독 → 실행 후 인터럽트를 점검한다.","options":["해독 → 실행 → 인출 후 PC를 처음으로 되돌린다.","매번 인출 전에 서비스 루틴을 무조건 실행한다.","인출 → 해독 → 실행 후 인터럽트를 점검한다.","기본 사이클과 인터럽트 처리는 같은 3단계만 반복한다."],"correct":2,"explanation":"기본 데이터 경로 사이클은 인출·해독·실행이다. 교안 모델에서 명령어 사이클이 끝난 뒤 요청이 있으면 처리 루틴을 실행한다."},{"id":34,"week":"12","type":"W","topic":"인출 마이크로 연산","prompt":"PC에 다음 명령의 주소가 있다. t₁, t₂, t₃에서 MAR·MBR·IR로 어떤 값이 이동하는지 써라.","answer":"t₁ MAR ← PC, t₂ MBR ← M[MAR], t₃ IR ← MBR.","explanation":"주소를 보내는 단계와 메모리 데이터를 받는 단계의 순서가 중요하다. PC는 명령 길이 I만큼 증가시킨다."},{"id":35,"week":"12","type":"C","topic":"마이크로 연산의 의존성","prompt":"교안의 단순한 데이터 경로에서 같은 MBR에 값을 적재하는 연산과 그 새 값을 IR에 복사하는 연산을 어떻게 배치해야 하는가?","answer":"MBR에 먼저 적재하고 다음 단계에 IR로 옮긴다.","options":["IR에 먼저 복사해야 MBR의 새 값이 온다.","MBR에 먼저 적재하고 다음 단계에 IR로 옮긴다.","두 연산 모두 같은 단계여야 한다.","둘 중 한 연산을 생략한다."],"correct":1,"explanation":"새 값이 준비되기 전에 읽으면 원하는 명령을 얻지 못한다. 이 모델에서 PC 증가는 t₂ 또는 t₃ 중 충돌이 없는 단계에 묶을 수 있다."},{"id":36,"week":"12","type":"W","topic":"레지스터 추적","prompt":"PC=401, IR=1860, M[860]=5이며 이번 실행은 메모리 값을 R1으로 읽는 동작이다. t₁~t₃에서 변경되는 레지스터와 값을 써라.","answer":"t₁ MAR=860, t₂ MBR=5, t₃ R1=5. 실행 단계에서 PC=401, IR=1860은 유지된다.","explanation":"인출된 명령의 오퍼랜드 주소를 MAR에 넣은 뒤 그 메모리의 값을 MBR에 담고 R1으로 전달한다."},{"id":37,"week":"12","type":"C","topic":"실행 사이클과 RET","prompt":"서브루틴을 호출할 때 다음 실행 주소를 스택에 저장했다. RET의 기능은?","answer":"스택의 복귀 주소를 꺼내 PC로 가져온다.","options":["스택의 복귀 주소를 꺼내 데이터로 더한다.","현재 PC를 다시 스택에 넣고 같은 서브루틴을 호출한다.","주기억장치를 초기화한다.","스택의 복귀 주소를 꺼내 PC로 가져온다."],"correct":3,"explanation":"중첩 호출은 나중에 들어간 복귀 주소부터 꺼낸다. RET은 서브루틴 복귀이며 인터럽트 복귀 RETI와 용도가 구별된다."},{"id":38,"week":"12","type":"W","topic":"순차 실행과 파이프라인","prompt":"인출·해독·실행이 각 1사이클이고 명령 3개를 처리한다. 순차 실행과, 독립 장치로 겹쳐 실행하는 이상적 파이프라인의 총 사이클을 각각 구하라.","answer":"순차 9사이클, 파이프라인 5사이클.","explanation":"순차는 3×3. 파이프라인은 첫 명령 3사이클 뒤 각 명령이 1사이클 간격으로 완료되므로 3+3−1이다."},{"id":39,"week":"12","type":"W","topic":"5단계 파이프라인","prompt":"교안의 5단계를 순서대로 쓰고, 각 단계가 1사이클이고 해저드가 없을 때 명령 4개의 전체 완료 시간이 몇 사이클인지 구하라.","answer":"명령 인출 → 해독 및 필요한 피연산자 결정 → 피연산자 읽기 → 연산 → 결과를 레지스터에 기록. 총 8사이클.","explanation":"5+4−1=8. 독립 장치에서 서로 다른 명령의 각 단계를 겹쳐 실행해 처리량을 높인다."},{"id":40,"week":"12","type":"W","topic":"데이터 해저드","prompt":"I₁이 R1에 덧셈 결과를 쓰고, 바로 뒤 I₂가 그 R1을 읽는다. 결과가 아직 기록되지 않았다면 해저드 종류와 해결책 2개를 쓰라.","answer":"앞 명령의 쓰기 후 뒤 명령이 읽어야 하는 RAW 데이터 해저드. 포워딩 또는 스톨로 해결한다.","explanation":"포워딩은 결과를 레지스터 기록 전에 다음 단계로 전달한다. 결과가 제때 준비되지 않으면 버블을 넣어 기다린다."},{"id":41,"week":"12","type":"C","topic":"WAW·WAR","prompt":"두 명령이 같은 레지스터에 쓰거나, 뒤 명령이 앞 명령의 읽기보다 먼저 같은 레지스터에 쓸 수 있는 구조에서 이름 충돌을 해결하는 방법은?","answer":"레지스터 재명명","options":["레지스터 재명명","Write-through","선택선 추가","PC의 인출 주소를 고정"],"correct":0,"explanation":"WAW는 쓰기 후 쓰기, WAR는 읽기 후 쓰기다. 다른 물리 레지스터를 사용하면 이름으로 생긴 의존성을 피할 수 있다."},{"id":42,"week":"12","type":"W","topic":"제어 해저드","prompt":"3번 명령이 15번으로 분기하는데 4~7번이 이미 파이프라인에 들어갔다. 무슨 문제가 생기는지와 지연 슬롯·분기 예측의 역할을 써라.","answer":"제어 해저드다. 잘못된 경로의 명령은 폐기된다. 지연 슬롯에는 안전한 독립 명령이나 NOP를 배치할 수 있고, 분기 예측은 다음 실행 경로를 미리 선택한다.","explanation":"지연 분기는 컴파일러나 프로그래머가 순서를 조정할 수 있다. 예측이 틀리면 잘못 인출한 명령을 버리는 비용이 든다."},{"id":43,"week":"12","type":"W","topic":"구조적 해저드","prompt":"명령어 인출과 피연산자 읽기가 한 메모리 포트를 동시에 요구한다. 해저드 종류와 해결책을 설명하고, 두 명령이 ALU 한 개를 놓고 경쟁할 때의 직접적인 해결책도 써라.","answer":"구조적 해저드. 하버드 구조로 명령·데이터 경로를 분리하거나 L1 명령 캐시와 데이터 캐시를 나눈다. ALU 경쟁은 ALU를 더 배치해 줄일 수 있다.","explanation":"분리 L1에서도 양쪽이 캐시 미스이고 하위 장치를 공유하면 다시 충돌할 수 있다."},{"id":44,"week":"13","type":"C","topic":"병렬 처리의 배경","prompt":"클록만 계속 높이는 데 제한이 생기자 여러 코어나 실행 장치를 활용하는 이유로 가장 적절한 것은?","answer":"회로의 속도와 발열 한계 속에서 작업을 겹치거나 나누어 처리하기 위해","options":["코어 수만 늘리면 모든 단일 프로그램이 같은 비율로 빨라지기 때문에","클록을 높여도 항상 발열이 감소하기 때문에","회로의 속도와 발열 한계 속에서 작업을 겹치거나 나누어 처리하기 위해","프로그램의 모든 데이터 의존성이 사라지기 때문에"],"correct":2,"explanation":"병렬 처리로 처리량을 늘릴 수 있다. 실제 속도 향상은 병렬화할 수 있는 작업의 양과 자원 경쟁에 따른다."},{"id":45,"week":"13","type":"W","topic":"칩 단위 병렬 처리","prompt":"명령 수준 병렬 처리, 멀티스레딩, 멀티코어가 각각 무엇을 동시에 처리하는지 비교하라.","answer":"명령 수준은 한 명령 흐름의 여러 명령/단계를 겹친다. 멀티스레딩은 여러 스레드의 일을 실행 자원에 배치한다. 멀티코어는 여러 물리 코어가 작업을 병렬 실행한다.","explanation":"교안은 클록 향상, 멀티코어, 기능 장치 추가, 파이프라인 단계 증가, 멀티스레딩을 속도 향상 접근으로 제시한다. 각 방법의 효과는 작업과 구현에 따른다."},{"id":46,"week":"13","type":"S","topic":"하이퍼스레딩 계산","prompt":"물리 코어 4개가 각각 하이퍼스레딩으로 2개의 논리 프로세서를 제공하면 운영체제는 총 몇 개의 논리 프로세서를 보는가?","answer":"8","aliases":["8","8개"],"explanation":"물리 코어 4개 × 코어당 논리 프로세서 2개다. 같은 조건의 듀얼코어는 4개로 보인다."},{"id":47,"week":"13","type":"W","topic":"하이퍼스레딩 자원","prompt":"물리 코어 하나에서 논리 스레드 두 개를 실행한다. 한쪽이 메모리를 기다리는 동안의 장점과 물리 코어를 하나 더 둔 경우와의 차이를 설명하라.","answer":"다른 스레드가 기다리는 동안 비어 있는 실행 자원을 사용할 수 있다. 두 논리 프로세서는 같은 물리 실행 자원을 공유하므로 물리 코어 둘과 같은 처리량을 기대할 수는 없다.","explanation":"교안은 인텔 하이퍼스레딩을 온칩 멀티스레딩 사례로 다룬다. 스레드 사이의 실행 자원 공유와 멀티코어의 물리 자원 추가를 구별한다."},{"id":48,"week":"13","type":"W","topic":"플린 분류의 네 조합","prompt":"명령 스트림과 데이터 스트림의 단일/다중 조합으로 SISD·SIMD·MISD·MIMD 각각을 설명하라.","answer":"SISD 단일·단일, SIMD 단일·다중, MISD 다중·단일, MIMD 다중·다중.","explanation":"명령 스트림은 명령어의 흐름, 데이터 스트림은 처리 대상 피연산자의 흐름이다."},{"id":49,"week":"13","type":"C","topic":"SIMD 적용","prompt":"같은 색상 보정 연산을 이미지의 여러 픽셀에 동시에 적용하는 구성에 가장 알맞은 분류는?","answer":"SIMD","options":["SISD","SIMD","MISD","단일 버스 UMA"],"correct":1,"explanation":"하나의 연산을 여러 데이터에 적용하는 SIMD의 예다. 멀티미디어 처리나 벡터화 가능한 렌더링 연산에도 적용할 수 있다."},{"id":50,"week":"13","type":"C","topic":"SISD·MISD","prompt":"교안의 플린 분류 예에 대한 설명으로 옳은 것은?","answer":"순차적인 폰 노이만 컴퓨터는 SISD의 예이며, MISD의 실제 활용 사례는 드물다.","options":["순차적인 폰 노이만 컴퓨터는 반드시 SIMD다.","MISD는 한 명령으로 많은 데이터를 처리한다.","모든 파이프라인은 엄밀하게 MIMD다.","순차적인 폰 노이만 컴퓨터는 SISD의 예이며, MISD의 실제 활용 사례는 드물다."],"correct":3,"explanation":"일부 파이프라인을 MISD로 해석하기도 하지만 일반적인 명령어 파이프라인을 무조건 MISD로 분류하지는 않는다."},{"id":51,"week":"13","type":"W","topic":"MIMD와 결합 방식","prompt":"독립적인 프로세서가 각자 다른 명령과 데이터를 처리한다. 플린 분류는 무엇인가? 공유 메모리형과 메시지 전달형의 결합 방식도 써라.","answer":"MIMD. 공유 메모리의 다중 프로세서는 밀결합, 독립 메모리와 메시지 전달을 쓰는 다중 컴퓨터는 소결합이다.","explanation":"두 유형은 각 처리 장치가 독립적인 명령 흐름과 데이터 흐름을 가질 수 있다는 점에서 MIMD에 속할 수 있다."},{"id":52,"week":"13","type":"W","topic":"UMA와 버스 병목","prompt":"단일 공유 버스 UMA에서 프로세서 수를 3개에서 64개로 늘리면 어떤 문제가 커지는가? 캐시와 개인 로컬 메모리가 어떻게 도움이 되는가?","answer":"공유 버스 경쟁으로 대기 시간이 늘어난다. 캐시 히트나 로컬 메모리 접근으로 공유 버스로 가는 요청을 줄일 수 있다.","explanation":"UMA는 주기억장치 접근 시간이 프로세서 위치에 따라 달라지지 않는 공유 메모리 계열이다. 균일한 접근 구조에서도 트래픽에 따른 대기는 생긴다."},{"id":53,"week":"13","type":"W","topic":"UMA 데이터 배치·일관성","prompt":"스택·로컬 변수, 읽기 전용 문자열, 쓰기 가능한 공유 변수를 개인/공유 메모리 중 어디에 배치하는 예가 나오는가? 여러 코어가 같은 공유 변수를 캐싱하면 무엇을 관리해야 하는가?","answer":"스택·로컬 변수와 읽기 전용 문자열·상수·프로그램 텍스트는 개인 메모리, 쓰기 가능한 공유 변수는 공유 메모리. 공유 변수의 캐시 일관성이 필요하다.","explanation":"프로세서별 캐시에 같은 공유 블록의 값이 다르게 남을 수 있어 쓰기 변경을 다른 캐시에도 일관되게 보이게 해야 한다."},{"id":54,"week":"14","type":"W","topic":"다중 프로세서와 다중 컴퓨터","prompt":"여러 CPU가 한 주소 공간에서 공유 변수로 통신하는 A와, 노드가 각자 메모리를 가지고 메시지를 주고받는 B를 분류하라. 구축·프로그래밍의 상대적인 차이도 설명하라.","answer":"A는 밀결합 다중 프로세서. 교안 비교에서 구축은 더 어렵지만 프로그래밍은 상대적으로 쉽다. B는 소결합 다중 컴퓨터로 구축이 비교적 쉽고 프로그램 작성 시 명시적 통신이 필요하다.","explanation":"다중 컴퓨터는 클러스터처럼 노드를 늘리기 쉬운 편이다. 다중 프로세서는 공유 메모리 일관성·연결 구조가 구축과 확장의 부담이 될 수 있다."},{"id":55,"week":"14","type":"C","topic":"인터럽트 우선순위","prompt":"교안의 우선순위 모형에서 입출력, 명령어 오류, SVC가 동시에 들어왔다. 세 요청의 처리 우선순위는?","answer":"입출력 → 명령어 오류 → SVC","options":["입출력 → 명령어 오류 → SVC","입출력 → SVC → 명령어 오류","명령어 오류 → 입출력 → SVC","SVC → 명령어 오류 → 입출력"],"correct":0,"explanation":"교안에서는 외부 > 내부 > 소프트웨어다. 실제 우선순위는 시스템 설계에 따라 달라진다."},{"id":56,"week":"14","type":"W","topic":"인터럽트 세부 순위","prompt":"교안 기준으로 SVC, 정전, 기계 착오, 프로그램 검사, 입출력, 외부 신호, 명령어 오류를 우선순위가 높은 순으로 배열하라.","answer":"정전 → 기계 착오 → 외부 신호 → 입출력 → 명령어 오류 → 프로그램 검사 → SVC.","explanation":"외부 요청과 장치 요청을 우선하고, 교안 예에서는 명령어 오류·프로그램 검사 다음이 소프트웨어 요청 SVC다."},{"id":57,"week":"14","type":"S","topic":"인터럽트 반응 시간","prompt":"인터럽트 요청이 28μs에 발생하고, 서비스 루틴이 35μs에 시작해 50μs에 종료한다. 반응 시간은 몇 μs인가?","answer":"7","aliases":["7","7μs","7us"],"explanation":"반응 시간은 요청부터 루틴 시작까지이므로 35−28=7μs. 루틴 실행 시간은 별도다."},{"id":58,"week":"14","type":"W","topic":"콘텍스트와 RETI","prompt":"인터럽트 처리 직전 PC=240, 상태 레지스터의 Z=1이었다. 루틴이 PC와 플래그를 바꿨다면 원래 프로그램으로 돌아갈 때 무엇을 복구하고 어떤 명령으로 끝내는가?","answer":"저장해 둔 원래 PC=240과 PSWR(예: Z=1)을 복구하고 RETI로 복귀한다.","explanation":"콘텍스트는 복귀에 필요한 정보다. 교안의 스택 방식에서는 ISR 마지막의 RETI가 저장했던 PC와 상태를 복원한다."},{"id":59,"week":"14","type":"W","topic":"상태 보존 방식","prompt":"교안에 나온 인터럽트 상태 보존 방법 네 가지를 쓰고, 스택이 중첩 인터럽트에 편리한 이유를 설명하라.","answer":"ISR 내부 저장 영역, 주기억장치의 스택, 별도의 레지스터 세트, 인터럽트 벡터 영역. 스택은 나중에 저장한 콘텍스트부터 복구할 수 있다.","explanation":"별도 레지스터 세트를 할당하면 저장·복원 비용을 줄일 수 있다. 벡터 영역 저장은 교안에서 소개한 방식이며 벡터 구현은 시스템별로 다르다."},{"id":60,"week":"14","type":"C","topic":"인터럽트 요청선 연결","prompt":"교안이 제시하는 인터럽트 처리 방법 네 가지를 바르게 묶은 것은?","answer":"폴링, 데이지 체인, 다중 인터럽트 요청선, 인터럽트 제어기","options":["폴링, Write-back, LRU, 멀티코어","데이지 체인, 주소 버스, MUX, PC","폴링, 데이지 체인, 다중 인터럽트 요청선, 인터럽트 제어기","ISR, RETI, PSWR, SP"],"correct":2,"explanation":"폴링은 소프트웨어로 장치를 조사한다. 데이지 체인은 하드웨어의 직렬 확인 순서를 사용하며, 독립 요청선과 전용 제어기를 이용하는 방식도 있다."},{"id":61,"week":"14","type":"W","topic":"폴링과 데이지 체인","prompt":"장치 A·B·C 중 A를 가장 우선 처리하는 시스템이 있다. 폴링과 데이지 체인에서 우선순위를 결정하는 곳, 응답 속도와 비용 차이를 비교하라.","answer":"폴링은 프로그램이 A부터 차례로 점검하므로 순서를 바꾸기 쉽고 경제적이지만 검색 지연이 있다. 데이지 체인은 하드웨어 순서로 정해 빠르지만 배선 순서에 의존하고 추가 하드웨어가 필요하다.","explanation":"데이지 체인에서 상위 장치 요청이 계속 우선하면 하위 장치가 오래 기다리거나 서비스를 받지 못할 수 있다."},{"id":62,"week":"14","type":"C","topic":"다중 요청선과 제어기","prompt":"여러 장치의 요청을 독립된 입력으로 받아 우선순위를 정하고 CPU에 요청을 전달하는 전용 장치를 쓰는 방식은?","answer":"인터럽트 제어기 방식","options":["소프트웨어 폴링만 사용","인터럽트 제어기 방식","스택에 상태 저장","캐시 Write-through"],"correct":1,"explanation":"여러 요청선을 CPU에 직접 연결하는 방식도 있다. 제어기를 두면 요청의 우선순위 판별과 전달을 별도 장치에 맡길 수 있다."}]}</script>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const data = JSON.parse(get('study-data').textContent);
+  const weeks = data.weeks;
+  const questions = data.questions;
+  const weekById = new Map(weeks.map(week => [week.id, week]));
+  const questionIds = new Set(questions.map(question => question.id));
+  const quizSize = 40;
+  const storageKey = 'architecture-final-review-v1';
+  const full = createSession(questions);
+  const review = loadReview();
+  let session = full;
+  let filter = 'all';
+  let lastDraw = '';
+
+  function createSession(items) {
+    return { items, index: 0, attempts: new Map() };
+  }
+
+  function loadReview() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      return new Set(Array.isArray(saved) ? saved.filter(id => questionIds.has(id)) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function mark(question, value) {
+    if (value) review.add(question.id);
+    else review.delete(question.id);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...review]));
+    } catch { /* Review marks remain active in the current page. */ }
+  }
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function button(text, action, pressed) {
+    const node = element('button', text);
+    node.type = 'button';
+    node.addEventListener('click', action);
+    if (pressed !== undefined) node.setAttribute('aria-pressed', String(pressed));
+    return node;
+  }
+
+  function shuffle(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function randomSession() {
+    let items;
+    let signature;
+    do {
+      const baseQuota = Math.floor(quizSize / weeks.length);
+      const extra = new Set(shuffle(weeks.map(week => week.id)).slice(0, quizSize % weeks.length));
+      const picked = new Set(weeks.flatMap(week => shuffle(questions.filter(question => question.week === week.id))
+        .slice(0, baseQuota + Number(extra.has(week.id)))));
+      items = questions.filter(question => picked.has(question));
+      signature = items.map(question => question.id).join(',');
+    } while (signature === lastDraw);
+    lastDraw = signature;
+    setSession(createSession(items));
+  }
+
+  function setSession(value) {
+    session = value;
+    filter = 'all';
+    get('all-mode').setAttribute('aria-pressed', String(value === full));
+    get('random-mode').setAttribute('aria-pressed', String(value !== full));
+    get('mode-info').textContent = value === full
+      ? '전체 ' + questions.length + '문항 · 9주차부터 순서대로'
+      : '이번 회차 ' + quizSize + '문항 · 주차별 6~7문항 · 뽑힌 문제는 원래 순서로 표시';
+    render(false);
+  }
+
+  function state(question) {
+    const record = session.attempts.get(question.id);
+    if (review.has(question.id)) return 'review';
+    if (!record?.submitted) return 'unanswered';
+    if (record.result === 'correct') return 'correct';
+    return record.result === 'wrong' ? 'review' : 'pending';
+  }
+
+  const stateLabel = { review: '복습 필요 또는 오답', unanswered: '안 풂', correct: '맞음', pending: '채점 대기' };
+
+  function visible() {
+    return session.items.flatMap((question, i) => {
+      if (filter === 'review' && !review.has(question.id)) return [];
+      if (filter === 'unanswered' && session.attempts.get(question.id)?.submitted) return [];
+      return [i];
+    });
+  }
+
+  function adjacent(positions, direction) {
+    return direction < 0
+      ? positions.findLast(index => index < session.index)
+      : positions.find(index => index > session.index);
+  }
+
+  function select(index, focus = true) {
+    session.index = index;
+    render(focus);
+  }
+
+  function renderNav() {
+    const positions = visible();
+    const nav = get('numbers');
+    nav.replaceChildren();
+    for (const week of weeks) {
+      const indexes = positions.filter(index => session.items[index].week === week.id);
+      if (!indexes.length) continue;
+      const section = element('section');
+      section.dataset.week = week.id;
+      section.append(element('h3', week.id + '주차 ' + week.title + ' · ' + indexes.length));
+      const grid = element('div', '', 'numbers');
+      for (const index of indexes) {
+        const question = session.items[index];
+        const number = button(String(index + 1), () => select(index));
+        const appearance = state(question);
+        number.dataset.state = appearance;
+        number.dataset.index = index;
+        number.setAttribute('aria-label', (index + 1) + '번, ' + stateLabel[appearance]);
+        if (index === session.index) number.setAttribute('aria-current', 'step');
+        grid.append(number);
+      }
+      section.append(grid);
+      nav.append(section);
+    }
+    if (!positions.length) nav.append(element('p', '이 조건에 해당하는 문항이 없습니다.', 'meta'));
+    get('nav-count').textContent = positions.length + ' / ' + session.items.length;
+    const marked = session.items.filter(question => review.has(question.id)).length;
+    for (const control of get('filters').querySelectorAll('button')) {
+      control.setAttribute('aria-pressed', String(control.dataset.filter === filter));
+      if (control.dataset.filter === 'review') control.textContent = '복습 필요 ' + marked;
+    }
+    const active = review.has(session.items[session.index].id);
+    get('mark').setAttribute('aria-pressed', String(active));
+    get('mark').textContent = active ? '✓ 복습 필요' : '복습 필요 표시';
+    get('prev').disabled = adjacent(positions, -1) === undefined;
+    get('next').disabled = adjacent(positions, 1) === undefined;
+    const records = [...session.attempts.values()].filter(record => record.submitted);
+    get('progress').textContent = (session.index + 1) + ' / ' + session.items.length
+      + '번 · 제출 ' + records.length
+      + ' · 맞음 ' + records.filter(record => record.result === 'correct').length
+      + ' · 복습 ' + marked;
+  }
+
+  function renderForm(question, record) {
+    const form = get('quiz-form');
+    form.replaceChildren();
+    if (question.type === 'C') {
+      const group = element('fieldset');
+      group.append(element('legend', '보기 선택', 'sr-only'));
+      question.options.forEach((option, i) => {
+        const label = element('label');
+        const input = element('input');
+        input.type = 'radio';
+        input.name = 'answer';
+        input.value = String(i);
+        input.required = true;
+        input.checked = record?.draft === input.value;
+        input.disabled = Boolean(record?.submitted);
+        label.append(input, element('span', option));
+        group.append(label);
+      });
+      form.append(group);
+    } else {
+      const label = element('label', '답 입력');
+      label.htmlFor = 'written-answer';
+      const input = element(question.type === 'W' ? 'textarea' : 'input');
+      if (question.type === 'S') input.type = 'text';
+      input.id = 'written-answer';
+      input.name = 'answer';
+      input.value = record?.draft || '';
+      input.required = true;
+      input.spellcheck = false;
+      input.readOnly = Boolean(record?.submitted);
+      form.append(label, input);
+    }
+    if (record?.submitted) {
+      form.append(button('이 문항 다시 풀기', () => {
+        session.attempts.set(question.id, { draft: record.draft });
+        render(false);
+        form.querySelector('textarea,input')?.focus();
+      }));
+    } else {
+      const submit = element('button', '정답 확인', 'primary');
+      submit.type = 'submit';
+      form.append(submit);
+    }
+  }
+
+  function renderFeedback(question, record) {
+    const slot = get('feedback');
+    slot.replaceChildren();
+    if (!record?.submitted) return;
+    const result = element('section', '', 'answer');
+    const label = record.result === 'correct' ? '맞았습니다.'
+      : record.result === 'wrong' ? '복습이 필요한 문항입니다.' : '모범 답안과 비교해 직접 채점하세요.';
+    result.append(element('strong', label), element('p', '답 · ' + question.answer, 'sample'), element('p', question.explanation, 'explanation'));
+    if (question.type === 'W') {
+      const actions = element('div', '', 'result-actions');
+      for (const [value, title] of [['correct', '맞음'], ['wrong', '복습 필요']]) {
+        actions.append(button(title, () => {
+          record.result = value;
+          mark(question, value === 'wrong');
+          renderFeedback(question, record);
+          renderNav();
+          slot.querySelector('button[aria-pressed=true]')?.focus();
+        }, record.result === value));
+      }
+      result.append(actions);
+    }
+    slot.append(result);
+  }
+
+  const typeNames = { C: '객관식', S: '단답형', W: '서술형' };
+
+  function render(focus) {
+    const question = session.items[session.index];
+    const record = session.attempts.get(question.id);
+    const heading = element('h3', question.prompt, 'prompt');
+    heading.tabIndex = -1;
+    get('question').replaceChildren(element('p', question.week + '주차 · ' + question.topic + ' · ' + typeNames[question.type], 'meta'), heading);
+    renderForm(question, record);
+    renderFeedback(question, record);
+    renderNav();
+    if (focus) heading.focus();
+  }
+
+  function normalize(value) {
+    return value.trim().replace(/(^[01\s]+)₂$/, '$1').normalize('NFKC').toLowerCase().replace(/[\s,]/g, '').replace(/μ/g, 'u');
+  }
+
+  const form = get('quiz-form');
+  form.addEventListener('input', () => {
+    const question = session.items[session.index];
+    const draft = new FormData(form).get('answer') || '';
+    session.attempts.set(question.id, { draft });
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const question = session.items[session.index];
+    const draft = String(new FormData(form).get('answer') || '').trim();
+    if (!draft) return;
+    const record = { draft, submitted: true };
+    if (question.type === 'C') record.result = Number(draft) === question.correct ? 'correct' : 'wrong';
+    if (question.type === 'S') record.result = question.aliases.some(alias => normalize(alias) === normalize(draft)) ? 'correct' : 'wrong';
+    if (record.result) mark(question, record.result === 'wrong');
+    session.attempts.set(question.id, record);
+    render(false);
+    get('feedback').tabIndex = -1;
+    get('feedback').focus({ preventScroll: true });
+  });
+
+  function navigate(direction) {
+    const index = adjacent(visible(), direction);
+    if (index !== undefined) select(index);
+  }
+
+  get('all-mode').addEventListener('click', () => setSession(full));
+  get('random-mode').addEventListener('click', randomSession);
+  get('mark').addEventListener('click', () => {
+    const question = session.items[session.index];
+    mark(question, !review.has(question.id));
+    renderNav();
+  });
+  get('prev').addEventListener('click', () => navigate(-1));
+  get('next').addEventListener('click', () => navigate(1));
+  get('filters').addEventListener('click', event => {
+    const clicked = event.target.closest('button[data-filter]');
+    if (!clicked) return;
+    filter = clicked.dataset.filter;
+    const positions = visible();
+    if (positions.length && !positions.includes(session.index)) session.index = positions[0];
+    render(false);
+  });
+
+  function renderBank() {
+    const links = get('week-links');
+    const bank = get('bank');
+    for (const week of weeks) {
+      const link = element('a', week.id + '주차');
+      link.href = '#week-' + week.id;
+      links.append(link);
+      const section = element('section', '', 'bank-week');
+      section.id = 'week-' + week.id;
+      section.append(element('h3', week.id + '주차 ' + weekById.get(week.id).title));
+      for (const question of questions.filter(question => question.week === week.id)) {
+        const detail = element('details', '', 'bank-question');
+        detail.append(element('summary', question.id + '. ' + question.prompt), element('p', question.topic + ' · ' + typeNames[question.type], 'meta'));
+        if (question.options) {
+          const options = element('ol');
+          question.options.forEach(option => options.append(element('li', option)));
+          detail.append(options);
+        }
+        detail.append(element('p', '답 · ' + question.answer, 'sample'), element('p', question.explanation, 'explanation'));
+        section.append(detail);
+      }
+      bank.append(section);
+    }
+  }
+
+  function showTab() {
+    const hash = location.hash;
+    const answerMode = hash === '#answers' || hash.startsWith('#week-');
+    get('practice').hidden = answerMode;
+    get('answers').hidden = !answerMode;
+    for (const [id, active] of [['tab-practice', !answerMode], ['tab-answers', answerMode]]) {
+      if (active) get(id).setAttribute('aria-current', 'page');
+      else get(id).removeAttribute('aria-current');
+    }
+    if (hash.startsWith('#week-')) get(hash.slice(1))?.scrollIntoView();
+  }
+
+  get('total').textContent = questions.length;
+  renderBank();
+  setSession(full);
+  window.addEventListener('hashchange', showTab);
+  showTab();
+})();
+
+</script>
+</body>
+</html>
